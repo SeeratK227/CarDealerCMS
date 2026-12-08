@@ -1,3 +1,4 @@
+
 from db import get_connection
 
 connection = get_connection()
@@ -6,17 +7,18 @@ cursor = connection.cursor()
 cursor.execute("""
     SELECT COLUMN_NAME, DATA_TYPE
     FROM USER_TAB_COLUMNS
-    WHERE TABLE_NAME = 'CAR_TYPE'
+    WHERE TABLE_NAME = 'APPOINTMENT'
     ORDER BY COLUMN_ID
 """)
 
-print("CAR_TYPE TABLE COLUMNS:")
+print("APPOINTMENT TABLE COLUMNS:")
 
 for column in cursor.fetchall():
     print(column)
 
-cursor.execute("SELECT * FROM CAR_TYPE")
-print("\nCAR TYPE RECORDS:")
+cursor.execute("SELECT * FROM APPOINTMENT ORDER BY APPOINTMENTID")
+
+print("\nAPPOINTMENT RECORDS:")
 
 for record in cursor.fetchall():
     print(record)

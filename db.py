@@ -1,4 +1,3 @@
-
 import os
 import oracledb
 from dotenv import load_dotenv
@@ -12,4 +11,3 @@ def get_connection():
         dsn=os.getenv("ORACLE_DSN")
     )
     return connection
-

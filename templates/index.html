@@ -6,47 +6,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Car Dealer Management System</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
     <style>
         body {
             background-color: #f4f6f9;
-            font-family: Arial, sans-serif;
         }
 
         .sidebar {
             min-height: 100vh;
-            background: #172b4d;
-            color: white;
-            padding: 25px 15px;
-        }
-
-        .sidebar h4 {
-            margin-bottom: 30px;
+            background-color: #212529;
         }
 
         .sidebar a {
-            display: block;
             color: white;
             text-decoration: none;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 8px;
+            display: block;
+            padding: 12px 18px;
         }
 
         .sidebar a:hover {
-            background: #29456e;
+            background-color: #495057;
         }
 
-        .main-content {
-            padding: 35px;
+        .content {
+            padding: 30px;
         }
 
         .dashboard-card {
             border: none;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            border-radius: 10px;
+            min-height: 150px;
+        }
+
+        .dashboard-card a {
+            text-decoration: none;
         }
     </style>
 </head>
@@ -56,68 +51,151 @@
 <div class="container-fluid">
     <div class="row">
 
-        <div class="col-md-2 sidebar">
-            <h4>Car Dealer CMS</h4>
+        <!-- SIDEBAR -->
+        <div class="col-md-2 sidebar p-0">
+
+            <h4 class="text-white text-center py-4">
+                Car Dealer CMS
+            </h4>
 
             <a href="/">Dashboard</a>
             <a href="/customers">Customers</a>
             <a href="/vehicles">Vehicles</a>
-            <a href="#">Car Sales</a>
-            <a href="#">Appointments</a>
-            <a href="#">Service Management</a>
-            <a href="#">Sales Reports</a>
+            <a href="/sales">Car Sales</a>
+            <a href="/appointments">Appointments</a>
+            <a href="/services">Service Management</a>
+            <a href="/reports">Sales Reports</a>
+
         </div>
 
-        <div class="col-md-10 main-content">
+        <!-- MAIN CONTENT -->
+        <div class="col-md-10 content">
 
-            <h2>Dashboard</h2>
-            <p class="text-muted">Welcome to your Car Dealer Management System.</p>
+            <h2 class="mb-2">Dashboard</h2>
 
-            <div class="row g-4 mt-3">
+            <p class="text-muted mb-4">
+                Welcome to the Car Dealer Management System.
+                Manage customers, vehicles, sales, appointments and services.
+            </p>
 
-                <div class="col-md-4">
-                    <div class="card dashboard-card">
-                        <h5>Customers</h5>
-                        <p class="text-muted">Manage customer information.</p>
+            <!-- SUMMARY CARDS -->
+            <div class="row">
+
+                <div class="col-md-3 mb-4">
+                    <div class="card dashboard-card shadow-sm">
+                        <div class="card-body">
+
+                            <h6 class="text-muted">Total Customers</h6>
+
+                            <h2>{{ total_customers }}</h2>
+
+                            <a href="/customers" class="btn btn-sm btn-primary mt-2">
+                                Manage Customers
+                            </a>
+
+                        </div>
                     </div>
                 </div>
 
-                <div class="col-md-4">
-                    <div class="card dashboard-card">
-                        <h5>Vehicles</h5>
-                        <p class="text-muted">View dealership inventory.</p>
+                <div class="col-md-3 mb-4">
+                    <div class="card dashboard-card shadow-sm">
+                        <div class="card-body">
+
+                            <h6 class="text-muted">Total Vehicles</h6>
+
+                            <h2>{{ total_vehicles }}</h2>
+
+                            <a href="/vehicles" class="btn btn-sm btn-primary mt-2">
+                                Manage Vehicles
+                            </a>
+
+                        </div>
                     </div>
                 </div>
 
-                <div class="col-md-4">
-                    <div class="card dashboard-card">
-                        <h5>Car Sales</h5>
-                        <p class="text-muted">Record and manage vehicle sales.</p>
+                <div class="col-md-3 mb-4">
+                    <div class="card dashboard-card shadow-sm">
+                        <div class="card-body">
+
+                            <h6 class="text-muted">Total Sales</h6>
+
+                            <h2>{{ total_sales }}</h2>
+
+                            <a href="/sales" class="btn btn-sm btn-primary mt-2">
+                                Manage Sales
+                            </a>
+
+                        </div>
                     </div>
                 </div>
 
-                <div class="col-md-4">
-                    <div class="card dashboard-card">
-                        <h5>Appointments</h5>
-                        <p class="text-muted">Schedule vehicle services.</p>
-                    </div>
-                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card dashboard-card shadow-sm">
+                        <div class="card-body">
 
-                <div class="col-md-4">
-                    <div class="card dashboard-card">
-                        <h5>Service Management</h5>
-                        <p class="text-muted">Manage packages, parts and labor.</p>
-                    </div>
-                </div>
+                            <h6 class="text-muted">Appointments</h6>
 
-                <div class="col-md-4">
-                    <div class="card dashboard-card">
-                        <h5>Sales Reports</h5>
-                        <p class="text-muted">View sales and profit statistics.</p>
+                            <h2>{{ total_appointments }}</h2>
+
+                            <a href="/appointments" class="btn btn-sm btn-primary mt-2">
+                                View Appointments
+                            </a>
+
+                        </div>
                     </div>
                 </div>
 
             </div>
+
+            <!-- QUICK ACCESS -->
+            <div class="card shadow-sm mt-3">
+                <div class="card-body">
+
+                    <h5 class="mb-3">Quick Access</h5>
+
+                    <div class="row">
+
+                        <div class="col-md-4 mb-3">
+                            <a href="/customers" class="btn btn-outline-primary w-100">
+                                Customer Management
+                            </a>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <a href="/vehicles" class="btn btn-outline-primary w-100">
+                                Vehicle Management
+                            </a>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <a href="/sales" class="btn btn-outline-primary w-100">
+                                Car Sales Management
+                            </a>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <a href="/appointments" class="btn btn-outline-primary w-100">
+                                Appointment Management
+                            </a>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <a href="/services" class="btn btn-outline-primary w-100">
+                                Service Management
+                            </a>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <a href="/reports" class="btn btn-outline-primary w-100">
+                                View Sales Reports
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
         </div>
 
     </div>

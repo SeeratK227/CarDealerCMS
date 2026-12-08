@@ -1,0 +1,6 @@
+CUSTOMERID,FIRSTNAME,LASTNAME,STREET,CITY,STATE,ZIP,EMAIL
+1,John,Smith,123 Main Street,Newark,NJ,7102,john.smith@example.com
+2,Sarah,Johnson,45 Oak Avenue,Jersey City,NJ,7302,sarah.j@example.com
+3,Michael,Brown,78 Park Road,Edison,NJ,8817,michael.b@example.com
+4,Emily,Davis,90 Lake Street,Elizabeth,NJ,7201,emily.d@example.com
+5,David,Wilson,56 Hill Avenue,Woodbridge,NJ,7095,david.w@example.com
